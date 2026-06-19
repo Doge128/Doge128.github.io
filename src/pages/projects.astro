@@ -8,7 +8,6 @@ const projects = [
     description:
       'A Discord-controlled AI agent running on a Raspberry Pi 4. Built with Docker in privileged mode for full terminal access, a modular skill system, persistent memory, and a custom AI personality. Integrated with a homelab stack running Pi-hole, Portainer, and Uptime Kuma on a Pi 400. Controlled entirely through Discord — network recon, file ops, security briefings, and more.',
     tech: ['Python', 'Docker', 'Raspberry Pi', 'Discord API', 'Linux', 'Homelab'],
-    github: 'https://github.com/Doge128/hermes',
     status: 'active' as const,
   },
   {
@@ -16,7 +15,6 @@ const projects = [
     description:
       'A self-hosted homelab running on a Raspberry Pi 400 with a static IP and hardened SSH. Runs Pi-hole for network-wide ad and tracker blocking, Portainer for Docker management, Uptime Kuma for monitoring with Discord alerts, and a Homepage dashboard. Foundation for all local AI and security lab work.',
     tech: ['Docker', 'Raspberry Pi', 'Pi-hole', 'Linux', 'Self-hosted', 'Networking'],
-    github: 'https://github.com/Doge128',
     status: 'active' as const,
   },
 ];
@@ -39,8 +37,6 @@ const projects = [
             title={p.title}
             description={p.description}
             tech={p.tech}
-            github={p.github}
-            demo={p.demo}
             status={p.status}
           />
         ))}
