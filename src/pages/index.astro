@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="sec_portfolio" description="Cybersecurity portfolio — projects, research, and notes.">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__label mono text-accent">WHOAMI</div>
+      <h1 class="hero__title">
+        Building in the space between<br />
+        <span class="text-accent">security</span> and <span class="text-blue">systems</span>.
+      </h1>
+      <p class="hero__sub">
+        Cybersecurity enthusiast documenting what I build — homelab infrastructure,
+        local AI experiments, security labs, and anything else worth breaking.
+      </p>
+      <div class="hero__tag mono">
+        <span class="text-dim">Currently building:</span> Local AI // Homelab Security Labs // Linux Environments
+      </div>
+      <div class="hero__cta">
+        <a href="/projects" class="btn btn--primary">View Projects</a>
+        <a href="/blog" class="btn btn--ghost">Read the Blog</a>
+      </div>
+
+      <!-- Terminal snippet -->
+      <div class="hero__terminal">
+        <div class="terminal__bar">
+          <span class="terminal__dot terminal__dot--red"></span>
+          <span class="terminal__dot terminal__dot--yellow"></span>
+          <span class="terminal__dot terminal__dot--green"></span>
+          <span class="terminal__title mono">bash</span>
+        </div>
+        <div class="terminal__body">
+          <p class="terminal__line"><span class="terminal__prompt">$</span> whoami</p>
+          <p class="terminal__output">hackshiz</p>
+          <p class="terminal__line"><span class="terminal__prompt">$</span> uptime</p>
+          <p class="terminal__output">homelab online · hermes active · pi-hole blocking</p>
+          <p class="terminal__line"><span class="terminal__prompt">$</span> ls ~/projects</p>
+          <p class="terminal__output text-accent">hermes/&nbsp;&nbsp;&nbsp;local-ai/&nbsp;&nbsp;&nbsp;cyber-labs/&nbsp;&nbsp;&nbsp;linux-lab/</p>
+          <p class="terminal__line terminal__line--cursor">
+            <span class="terminal__prompt">$</span>
+            <span class="terminal__caret">█</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured project -->
+  <section class="featured">
+    <div class="container">
+      <div class="section-label">
+        <span class="mono text-accent">// </span>
+        <span>Featured</span>
+      </div>
+      <h2>Latest Project</h2>
+      <div class="featured__card">
+        <ProjectCard
+          title="Hermes"
+          description="A Discord-controlled AI agent running on a Raspberry Pi 4. Built with Docker in privileged mode for full terminal access, a modular skill system, persistent memory, and a custom AI personality. Integrated with a homelab stack running Pi-hole, Portainer, and Uptime Kuma on a Pi 400. Controlled entirely through Discord — network recon, file ops, security briefings, and more."
+          tech={['Python', 'Docker', 'Raspberry Pi', 'Discord API', 'Linux', 'Homelab']}
+          github="https://github.com/Doge128/hermes"
+          status="active"
+        />
+      </div>
+      <a href="/projects" class="see-all">See all projects →</a>
+    </div>
+  </section>
+
+  <!-- Recent posts -->
+  {recentPosts.length > 0 && (
+    <section class="recent-posts">
+      <div class="container">
+        <div class="section-label">
+          <span class="mono text-accent">// </span>
+          <span>Writing</span>
+        </div>
+        <h2>Recent Posts</h2>
+        <ul class="post-list">
+          {recentPosts.map(post => (
+            <li class="post-item">
+              <a href={`/blog/${post.id.replace(/\.mdx?$/, '')}`} class="post-item__link">
+                <span class="post-item__title">{post.data.title}</span>
+                <time class="post-item__date mono" datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="/blog" class="see-all">All posts →</a>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 6rem 0 4rem;
+  }
+
+  .hero__label {
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    opacity: 0.8;
+  }
+
+  .hero__title {
+    margin-bottom: 1.25rem;
+    max-width: 800px;
+  }
+
+  .hero__sub {
+    font-size: 1.1rem;
+    max-width: 580px;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+  }
+
+  .hero__tag {
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 2.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero__cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn--primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn--primary:hover {
+    background: #33ddff;
+    color: #000;
+    transform: translateY(-1px);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+  }
+
+  /* Terminal */
+  .hero__terminal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    max-width: 560px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+  }
+
+  .terminal__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .terminal__dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .terminal__dot--red    { background: #ff5f57; }
+  .terminal__dot--yellow { background: #ffbd2e; }
+  .terminal__dot--green  { background: #28ca41; }
+
+  .terminal__title {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .terminal__body {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .terminal__line { color: var(--text); }
+
+  .terminal__prompt {
+    color: var(--accent);
+    margin-right: 0.6rem;
+    user-select: none;
+  }
+
+  .terminal__output {
+    color: var(--text-muted);
+    padding-left: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .terminal__caret {
+    animation: blink 1s step-end infinite;
+    color: var(--accent);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Sections */
+  .section-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
+  }
+
+  .featured {
+    padding: 4rem 0;
+  }
+
+  .featured h2,
+  .recent-posts h2 {
+    margin-bottom: 2rem;
+  }
+
+  .featured__card {
+    max-width: 560px;
+  }
+
+  .see-all {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .see-all:hover { color: var(--accent); }
+
+  /* Post list */
+  .recent-posts {
+    padding: 4rem 0 6rem;
+  }
+
+  .post-list {
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .post-item {
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .post-item:last-child { border-bottom: none; }
+
+  .post-item__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: background 0.2s, color 0.2s;
+    flex-wrap: wrap;
+  }
+
+  .post-item__link:hover {
+    background: var(--bg-card);
+    color: var(--text);
+  }
+
+  .post-item__title {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .post-item__date {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="Who I am and what I'm building.">
+  <section class="about-page">
+    <div class="container--narrow">
+      <div class="page-header">
+        <div class="page-header__label mono text-accent">cat about.md</div>
+        <h1>About</h1>
+      </div>
+
+      <div class="about-body">
+        <p class="about-intro">
+          I'm <strong>Hackshiz</strong> — a cybersecurity enthusiast and builder based in Colorado.
+        </p>
+
+        <p>
+          I got into computers the way most people do: curiosity that wouldn't quit. That turned
+          into a homelab, which turned into a custom AI agent, which turned into realizing I wanted
+          to spend my time understanding how systems work — and how they break.
+        </p>
+        <p>
+          Right now I'm focused on building out local AI infrastructure, running security labs on
+          my homelab, and getting deeper into Linux and networking. I believe the best way to learn
+          security is to build real things and document what happens.
+        </p>
+        <p>
+          This site is where I keep track of what I'm working on — projects, writeups, and notes
+          from the lab.
+        </p>
+
+        <h2>Currently Running</h2>
+        <ul>
+          <li>Hermes: a Discord-controlled AI agent on a Pi 4</li>
+          <li>Pi 400 homelab stack: Pi-hole, Portainer, Uptime Kuma</li>
+          <li>Local AI experiments and security lab environments</li>
+        </ul>
+
+        <h2>Gear I Work With</h2>
+        <div class="setup-grid">
+          <div class="setup-card">
+            <div class="setup-card__label mono text-accent">hardware</div>
+            <ul>
+              <li>HackRF H4M</li>
+              <li>Flipper Zero</li>
+              <li>O.MG Plug Elite</li>
+              <li>Hackberry Pi CM5</li>
+              <li>Cardputer 1.1</li>
+              <li>ESP32s, Arduinos, and assorted chaos</li>
+            </ul>
+          </div>
+          <div class="setup-card">
+            <div class="setup-card__label mono text-accent">software</div>
+            <ul>
+              <li>Fedora Linux (daily driver)</li>
+              <li>Windows 11 (gaming + VMs)</li>
+              <li>Docker + Portainer</li>
+              <li>Pi-hole</li>
+              <li>Uptime Kuma</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Contact</h2>
+        <p>
+          Best way to reach me is through
+          <a href="https://github.com/Doge128" target="_blank" rel="noopener">GitHub</a>
+          or <a href="https://instagram.com/Hackshiz" target="_blank" rel="noopener">Instagram</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding: 4rem 0 6rem;
+  }
+
+  .page-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .page-header__label {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0;
+  }
+
+  .about-intro {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-body h2 {
+    margin: 2.25rem 0 0.85rem;
+    font-size: 1.2rem;
+    color: var(--text);
+  }
+
+  .about-body p {
+    color: var(--text-muted);
+    margin-bottom: 1.1rem;
+    line-height: 1.75;
+  }
+
+  .about-body strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .about-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-body ul li {
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+    font-size: 0.95rem;
+  }
+
+  .about-body ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .setup-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+
+  .setup-card__label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .setup-card ul {
+    margin: 0;
+  }
+
+  .about-body a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 212, 255, 0.3);
+    text-underline-offset: 3px;
+  }
+
+  .about-body a:hover {
+    text-decoration-color: var(--accent);
+  }
+</style>

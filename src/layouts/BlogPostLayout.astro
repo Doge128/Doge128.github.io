@@ -1,0 +1,173 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  author?: string;
+  tags?: string[];
+}
+
+const { title, description, pubDate, author = 'Hackshiz', tags = [] } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="blog-post">
+    <div class="container--narrow">
+      <header class="blog-post__header">
+        <a href="/blog" class="back-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          All posts
+        </a>
+        <h1 class="blog-post__title">{title}</h1>
+        <div class="blog-post__meta">
+          <time datetime={pubDate.toISOString()} class="mono text-muted">
+            {formattedDate}
+          </time>
+          <span class="mono text-dim">by {author}</span>
+          {tags.length > 0 && (
+            <div class="blog-post__tags">
+              {tags.map(tag => <span class="tag tag--cyan">{tag}</span>)}
+            </div>
+          )}
+        </div>
+      </header>
+
+      <div class="blog-post__body">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post {
+    padding: 4rem 0 6rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover { color: var(--accent); }
+
+  .blog-post__header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .blog-post__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 1rem 0 1.25rem;
+    color: var(--text);
+  }
+
+  .blog-post__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .blog-post__tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  /* Prose styles */
+  .blog-post__body :global(h2) {
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .blog-post__body :global(h3) {
+    margin: 2rem 0 0.75rem;
+  }
+
+  .blog-post__body :global(p) {
+    margin-bottom: 1.25rem;
+  }
+
+  .blog-post__body :global(ul),
+  .blog-post__body :global(ol) {
+    margin: 0 0 1.25rem 1.5rem;
+    color: var(--text-muted);
+  }
+
+  .blog-post__body :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .blog-post__body :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    margin: 1.5rem 0;
+    padding: 0.75rem 1.25rem;
+    background: var(--bg-card);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .blog-post__body :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 212, 255, 0.3);
+    text-underline-offset: 3px;
+  }
+
+  .blog-post__body :global(a:hover) {
+    text-decoration-color: var(--accent);
+  }
+
+  .blog-post__body :global(img) {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin: 1.5rem 0;
+  }
+
+  .blog-post__body :global(hr) {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  .blog-post__body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .blog-post__body :global(th),
+  .blog-post__body :global(td) {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+  }
+
+  .blog-post__body :global(th) {
+    background: var(--bg-card);
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

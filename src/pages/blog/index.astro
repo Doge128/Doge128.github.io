@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Blog" description="Write-ups, notes, and experiments.">
+  <section class="blog-page">
+    <div class="container">
+      <div class="page-header">
+        <div class="page-header__label mono text-accent">cat blog/index.md</div>
+        <h1>Blog</h1>
+        <p class="page-header__sub">
+          Write-ups, notes on what I'm learning, and experiments worth documenting.
+        </p>
+      </div>
+
+      {posts.length === 0 ? (
+        <div class="empty-state">
+          <span class="mono text-dim">// no posts yet — check back soon</span>
+        </div>
+      ) : (
+        <ul class="post-list">
+          {posts.map(post => (
+            <li class="post-item">
+              <a href={`/blog/${post.id.replace(/\.mdx?$/, '')}`} class="post-item__link">
+                <div class="post-item__main">
+                  <h2 class="post-item__title">{post.data.title}</h2>
+                  <p class="post-item__desc">{post.data.description}</p>
+                  {post.data.tags.length > 0 && (
+                    <div class="post-item__tags">
+                      {post.data.tags.map(tag => (
+                        <span class="tag tag--cyan">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <time
+                  class="post-item__date mono"
+                  datetime={post.data.pubDate.toISOString()}
+                >
+                  {post.data.pubDate.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-page {
+    padding: 4rem 0 6rem;
+  }
+
+  .page-header {
+    margin-bottom: 3rem;
+  }
+
+  .page-header__label {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .page-header__sub {
+    font-size: 1.05rem;
+    max-width: 540px;
+    color: var(--text-muted);
+  }
+
+  .empty-state {
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .post-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .post-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .post-item:hover {
+    border-color: rgba(0, 212, 255, 0.25);
+    background: var(--bg-card-hover);
+  }
+
+  .post-item__link {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    flex-wrap: wrap;
+  }
+
+  .post-item__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .post-item__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  .post-item__desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 0.65rem;
+  }
+
+  .post-item__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .post-item__date {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    padding-top: 0.15rem;
+  }
+</style>

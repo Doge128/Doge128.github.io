@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Not Found">
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found__code mono text-accent">404</div>
+      <h1>Page not found</h1>
+      <p>That path doesn't exist on this system.</p>
+      <a href="/" class="btn">← Go home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 8rem 0;
+    text-align: center;
+  }
+
+  .not-found__code {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+  }
+
+  .not-found h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .not-found p {
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.4rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--accent);
+    color: #000;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: #33ddff;
+    color: #000;
+  }
+</style>
