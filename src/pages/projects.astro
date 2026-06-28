@@ -1,23 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
 
-const projects = [
-  {
-    title: 'Hermes',
-    description:
-      'A Discord-controlled AI agent running on a Raspberry Pi 4. Built with Docker in privileged mode for full terminal access, a modular skill system, persistent memory, and a custom AI personality. Integrated with a homelab stack running Pi-hole, Portainer, and Uptime Kuma on a Pi 400. Controlled entirely through Discord — network recon, file ops, security briefings, and more.',
-    tech: ['Python', 'Docker', 'Raspberry Pi', 'Discord API', 'Linux', 'Homelab'],
-    status: 'active' as const,
-  },
-  {
-    title: 'Homelab Stack',
-    description:
-      'A self-hosted homelab running on a Raspberry Pi 400 with a static IP and hardened SSH. Runs Pi-hole for network-wide ad and tracker blocking, Portainer for Docker management, Uptime Kuma for monitoring with Discord alerts, and a Homepage dashboard. Foundation for all local AI and security lab work.',
-    tech: ['Docker', 'Raspberry Pi', 'Pi-hole', 'Linux', 'Self-hosted', 'Networking'],
-    status: 'active' as const,
-  },
-];
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title="Projects" description="Security and homelab projects I'm building.">
@@ -34,10 +21,12 @@ const projects = [
       <div class="projects-grid">
         {projects.map(p => (
           <ProjectCard
-            title={p.title}
-            description={p.description}
-            tech={p.tech}
-            status={p.status}
+            title={p.data.title}
+            description={p.data.description}
+            tech={p.data.tech}
+            status={p.data.status}
+            github={p.data.github}
+            demo={p.data.demo}
           />
         ))}
       </div>

@@ -6,6 +6,9 @@ import { getCollection } from 'astro:content';
 const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featuredProject = projects.find(p => p.data.featured) ?? projects[0];
 ---
 
 <BaseLayout title="sec_portfolio" description="Cybersecurity portfolio — projects, research, and notes.">
@@ -61,14 +64,18 @@ const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
         <span>Featured</span>
       </div>
       <h2>Latest Project</h2>
-      <div class="featured__card">
-        <ProjectCard
-          title="Hermes"
-          description="A Discord-controlled AI agent running on a Raspberry Pi 4. Built with Docker in privileged mode for full terminal access, a modular skill system, persistent memory, and a custom AI personality. Integrated with a homelab stack running Pi-hole, Portainer, and Uptime Kuma on a Pi 400. Controlled entirely through Discord — network recon, file ops, security briefings, and more."
-          tech={['Python', 'Docker', 'Raspberry Pi', 'Discord API', 'Linux', 'Homelab']}
-          status="active"
-        />
-      </div>
+      {featuredProject && (
+        <div class="featured__card">
+          <ProjectCard
+            title={featuredProject.data.title}
+            description={featuredProject.data.description}
+            tech={featuredProject.data.tech}
+            status={featuredProject.data.status}
+            github={featuredProject.data.github}
+            demo={featuredProject.data.demo}
+          />
+        </div>
+      )}
       <a href="/projects" class="see-all">See all projects →</a>
     </div>
   </section>
